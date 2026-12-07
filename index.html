@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193f36">
+  <meta name="description" content="CabaiSense: klasifikasi kondisi daun cabai dengan MobileNetV3-Large dan interpretasi Grad-CAM.">
+  <title>CabaiSense — Plant Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Navigasi utama">
+    <a class="logo" href="#beranda" data-page="home" aria-label="CabaiSense, ke beranda">
+      <span class="logo-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 7C20 8 8 18 8 32c0 7 5 11 12 11 15 0 23-17 19-36Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M7 43c5-10 14-18 28-27" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></span>
+      <span class="brand-text">Cabai<span>Sense</span><small>PLANT INTELLIGENCE</small></span>
+    </a>
+    <div class="sidebar-menu"><p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-page="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-8h6v8"/></svg></span> Beranda <span class="nav-index">01</span></button>
+        <button class="nav-item" data-page="upload"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span> Uji Foto <span class="nav-index">02</span></button>
+        <button class="nav-item" id="navResults" data-page="result" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l4-4 3 2 4-5"/></svg></span> Hasil Analisis <span class="nav-index">03</span></button>
+      </nav>
+    </div>
+    <div class="sidebar-info"><div class="sidebar-info-top"><span class="tiny-stars">✳</span> PENELITIAN</div><strong>Machine learning,<br>made interpretable.</strong><p>MobileNetV3-Large dipadukan dengan Grad-CAM untuk interpretasi spasial prediksi.</p></div>
+    <div class="side-bottom"><span class="side-dot"></span> Model inference only <small>© CabaiSense · Versi penelitian</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-root">CabaiSense</span><span class="breadcrumb-slash">/</span><span id="breadcrumb">Beranda</span></div><div class="top-right"><span id="connectionBadge" class="status-badge"><span class="status-dot"></span> Belum terhubung</span><button class="settings-button" id="settingsButton" title="Koneksi Colab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.85 1.86-.07-.07A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.54V21h-2.6v-.1a1.7 1.7 0 0 0-1.04-1.55 1.7 1.7 0 0 0-1.88.35l-.07.07-1.85-1.86.06-.06A1.7 1.7 0 0 0 8 15.96a1.7 1.7 0 0 0-1.54-1H6.3v-2.6h.1a1.7 1.7 0 0 0 1.55-1.03 1.7 1.7 0 0 0-.35-1.88l-.07-.07 1.86-1.85.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.55V6.3h2.6v.1A1.7 1.7 0 0 0 16 7.95a1.7 1.7 0 0 0 1.88-.35l.07-.07 1.85 1.86-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.54 1.03H21v2.6h-.1A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.2 -1.2)"/></svg> <span>Koneksi</span></button></div></header>
+
+    <section id="page-home" class="page active">
+      <div class="home-hero">
+        <div class="home-hero-copy"><span class="hero-kicker"><span class="kicker-dot"></span> COMPUTER VISION · AGRICULTURE</span><h1>Kenali kondisi daun.<br><em>Pahami hasilnya.</em></h1><p>Klasifikasi lima kondisi daun cabai menggunakan MobileNetV3-Large, dilengkapi Grad-CAM untuk melihat area citra yang berkontribusi pada prediksi.</p><button class="btn btn-light" data-goto="upload">Mulai klasifikasi <span aria-hidden="true">↗</span></button><div class="hero-meta"><span><b>05</b> Kelas kondisi</span><i></i><span><b>01</b> Foto per analisis</span></div></div>
+        <div class="hero-graphic" aria-hidden="true"><div class="hero-halo halo-one"></div><div class="hero-halo halo-two"></div><svg viewBox="0 0 400 460" class="hero-leaf"><defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4e9bd"/><stop offset=".55" stop-color="#9dbd86"/><stop offset="1" stop-color="#577f60"/></linearGradient></defs><path d="M323 40C181 62 78 157 77 295c-2 79 67 117 130 89 106-47 153-205 116-344Z" fill="url(#lf)" stroke="#f0f8d9" stroke-opacity=".5" stroke-width="2"/><path d="M86 394C171 256 247 169 324 40" stroke="#eff8d7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M157 298c27 6 55 5 91-3M197 242c-16-20-40-38-69-43M245 175c14 10 34 14 60 18M131 347c-27-27-45-54-51-85" stroke="#e2efcd" stroke-width="3" opacity=".8" fill="none"/><circle cx="207" cy="212" r="25" fill="#d89e76" opacity=".85"/><circle cx="250" cy="281" r="16" fill="#d89e76" opacity=".75"/><circle cx="154" cy="298" r="11" fill="#d89e76" opacity=".65"/></svg><div class="floating-label floating-a"><span>✳</span> Intelligent vision</div><div class="floating-label floating-b"><strong>Grad-CAM</strong><small>Visual explanation</small></div></div>
+      </div>
+      <div class="content-heading"><div><span class="section-label">HOW IT WORKS</span><h2>Tiga langkah menuju hasil.</h2></div><span class="subtitle">Mudah digunakan, tanpa training ulang.</span></div>
+      <div class="features"><article class="feature"><span class="feature-num">01 / INPUT</span><div class="feature-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 4-4 3 3 3-3"/><circle cx="8" cy="8" r="1"/></svg></div><h3>Unggah citra daun</h3><p>Unggah foto dari galeri atau potret daun langsung melalui kamera.</p></article><article class="feature"><span class="feature-num">02 / PROCESS</span><div class="feature-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8v8H8zM12 1v2M12 21v2M1 12h2M21 12h2"/></svg></div><h3>Analisis MobileNetV3</h3><p>Foto diproses oleh model yang tersimpan di Google Colab.</p></article><article class="feature"><span class="feature-num">03 / EXPLAIN</span><div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M3 18c5-8 8-10 18-12M4 20h16M7 9l4 4 4-2 5 3"/></svg></div><h3>Prediksi & Grad-CAM</h3><p>Baca probabilitas kelas dan interpretasi area aktivasi secara visual.</p></article></div>
+      <div class="home-bottom-strip"><span>✳ &nbsp; 5 kelas daun cabai</span><span>Healthy Leaf <b>·</b> Curl Virus <b>·</b> Leaf Spot <b>·</b> Nutrition Deficiency <b>·</b> White spot</span></div>
+    </section>
+
+    <section id="page-upload" class="page">
+      <div class="page-heading"><span class="section-label">STEP 01 / IMAGE INPUT</span><h1>Mulai dari <em>sebuah foto.</em></h1><p>Pilih foto dari galeri atau ambil langsung lewat kamera HP dan webcam, lalu analisis melalui model MobileNetV3-Large di Google Colab.</p></div>
+      <div class="upload-layout"><div class="panel upload-panel"><div class="panel-heading"><div><span class="overline">IMAGE SOURCE</span><h2>Pilih citra yang akan diuji</h2></div><span class="tiny-tag">01 FILE</span></div><div id="dropArea" class="drop-area" tabindex="0" role="button" aria-label="Pilih gambar daun cabai"><div class="upload-icon"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="32" rx="5"/><circle cx="17" cy="18" r="3"/><path d="m11 33 11-11 7 7 6-6 6 7"/></svg></div><h2>Letakkan foto di sini</h2><p>atau pilih langsung dari perangkatmu</p><button class="btn btn-dark" id="pickButton" type="button">Pilih Foto <span>↗</span></button><small>JPG, JPEG, PNG · Maks. 12 MB</small></div>
+      <div class="camera-choice" aria-label="Alternatif mengambil foto">
+        <span class="camera-choice-divider">ATAU POTRET LANGSUNG</span>
+        <button class="btn btn-camera" id="openCameraButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          Ambil Foto Langsung <span>↗</span>
+        </button>
+        <p class="camera-choice-note">Gunakan kamera belakang HP atau webcam laptop. Foto akan masuk ke pratinjau sebelum dianalisis.</p>
+      </div>
+      <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden><div id="selectedFile" class="selected-file" hidden><img id="preview" alt="Pratinjau foto yang dipilih"><div class="file-info"><strong id="fileName"></strong><span id="fileSize"></span></div><button id="removeFile" class="text-button">Hapus</button></div></div>
+      <div class="panel analyze-panel"><div class="panel-heading"><div><span class="overline">MODEL SETTINGS</span><h2>Konfigurasi analisis</h2></div><span class="tiny-tag">READY TO RUN</span></div><p>Pengaturan mengikuti model yang telah dilatih. Tidak ada proses training ulang.</p><div class="option"><span>Arsitektur</span><strong>MobileNetV3-Large</strong></div><div class="option"><span>Ukuran input</span><strong>224 × 224 × 3</strong></div><div class="option"><span>Interpretasi visual</span><strong>Grad-CAM aktif</strong></div><div class="option"><span>Foto per proses</span><strong>1 foto</strong></div><button id="analyzeButton" class="btn btn-primary full" disabled>Analisis Foto <span>↗</span></button><p id="uploadMessage" class="helper" role="status">Pilih foto dan sambungkan Colab untuk memulai.</p></div></div>
+      <div class="note"><span class="note-symbol">i</span><div><strong>Catatan penelitian</strong><p>Hasil klasifikasi adalah prediksi model, bukan diagnosis pasti. Grad-CAM menunjukkan kontribusi spasial terhadap prediksi, bukan segmentasi gejala penyakit.</p></div></div>
+    </section>
+
+    <section id="page-result" class="page">
+      <div class="page-heading result-page-heading"><div><span class="section-label">STEP 02 / MODEL EXPLANATION</span><h1>Hasil analisis <em>citra.</em></h1><p>Rangkuman prediksi dan visualisasi kontribusi spasial model untuk foto yang diuji.</p></div><span class="result-success"><span class="result-success-dot"></span> Analisis selesai</span></div>
+      <div class="result-summary"><div class="result-summary-copy"><span class="summary-overline">HASIL PREDIKSI MODEL</span><strong id="predictedClass">—</strong><p>Model MobileNetV3-Large memprediksi kondisi ini dengan probabilitas kelas terpilih sebesar <b id="confidence">—</b>.</p></div><div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 88 88"><path d="M72 12C35 15 12 37 12 64c0 11 8 17 19 17 29 0 49-36 41-69Z"/><path d="M11 81C25 56 41 43 70 13"/></svg></div></div>
+      <div class="result-layout">
+        <article class="panel image-panel"><div class="panel-heading"><div><span class="overline">01 / ORIGINAL</span><h2>Citra asli</h2></div><span id="resultFilename" class="muted"></span></div><div class="result-image"><img id="originalImg" alt="Foto asli daun cabai"></div><p class="panel-caption">Citra yang diunggah sebelum divisualisasikan dengan Grad-CAM.</p></article>
+        <article class="panel image-panel"><div class="panel-heading"><div><span class="overline">02 / ATTRIBUTION</span><h2>Overlay Grad-CAM</h2></div><span class="tiny-tag">MODEL-BASED</span></div><div class="result-image"><img id="camImg" alt="Overlay Grad-CAM"><div id="camFallback" class="cam-fallback" hidden>Grad-CAM tidak tersedia.</div></div><div class="cam-legend"><span>Aktivasi rendah</span><div class="legend-gradient"></div><span>Aktivasi tinggi</span></div><p class="panel-caption">Area berwarna merah–kuning menunjukkan aktivasi relatif lebih tinggi.</p></article>
+        <article class="panel prediction-panel"><div class="panel-heading"><div><span class="overline">03 / PROBABILITY</span><h2>Probabilitas lima kelas</h2></div></div><p class="panel-caption prediction-intro">Perbandingan skor probabilitas pada semua kelas output model.</p><div id="probabilities" class="probabilities"></div><div class="prob-footer"><span class="prob-footer-icon">ⓘ</span> Probabilitas prediksi bukan nilai akurasi model.</div></article>
+      </div>
+      <section class="explain-grid" aria-label="Penjelasan Grad-CAM">
+        <article class="panel interpretation"><div class="interpretation-head"><div><span class="overline">EXPLAINABLE AI / GRAD-CAM</span><h2>Memahami visualisasi model</h2></div><span class="explain-stamp">VISUAL INSIGHT ↗</span></div><p id="interpretationText" class="interpretation-lead">—</p><div class="explain-detail-grid"><div class="explain-detail"><span class="detail-ico warm"></span><strong>Area aktivasi tinggi</strong><p>Warna merah hingga kuning menunjukkan kontribusi positif relatif lebih besar terhadap kelas terprediksi.</p></div><div class="explain-detail"><span class="detail-ico cool"></span><strong>Area aktivasi rendah</strong><p>Warna biru menunjukkan kontribusi positif yang lebih rendah pada visualisasi ini.</p></div></div><p class="interpretation-note"><b>Perlu diperhatikan.</b> Grad-CAM bukan penanda lokasi penyakit yang pasti. Aktivasi dapat muncul pada bagian daun ataupun latar belakang. Kecocokannya dengan gejala harus diperiksa secara visual.</p></article>
+        <aside class="panel symptom-panel"><span class="overline">VISUAL CHECKLIST</span><h2>Yang perlu diperiksa</h2><div class="symptom-illustration" aria-hidden="true"><svg viewBox="0 0 160 120"><path d="M137 9C74 8 26 39 28 88c2 30 43 33 70 9 30-26 38-63 39-88Z" fill="#dde8d7" stroke="#90ad94" stroke-width="2"/><path d="M21 111c31-45 65-70 114-100" stroke="#5e886b" stroke-width="3" fill="none"/><circle cx="85" cy="53" r="12" fill="#d98a65"/><circle cx="61" cy="74" r="6" fill="#d98a65"/></svg></div><p class="symptom-label">Kelas yang diprediksi</p><strong id="symptomClass">—</strong><p id="symptomReference">Periksa karakteristik visual daun sesuai kelas prediksi.</p><div class="symptom-meta"><span>Model layer</span><b id="gradcamLayer">—</b></div></aside>
+      </section>
+      <div class="result-actions"><button class="btn btn-primary" id="newAnalysis">Uji foto lainnya <span>↗</span></button><button class="btn btn-outline" id="downloadResult">Unduh ringkasan (.txt) <span>↓</span></button></div>
+    </section>
+    <footer class="footer"><span>© CabaiSense — MobileNetV3-Large + Grad-CAM</span><span>Research prototype · No model retraining</span></footer>
+  </main>
+</div>
+
+<div class="dialog-backdrop" id="settingsDialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><div><span class="overline">BACKEND CONNECTION</span><h2 id="dialogTitle">Hubungkan Google Colab</h2></div><button id="closeSettings" class="close-button" aria-label="Tutup">×</button></div><p>Jalankan notebook API pada Colab, kemudian salin URL HTTPS sementara dan API key yang ditampilkan.</p><label for="apiUrl">URL backend Colab</label><input id="apiUrl" placeholder="https://xxxxx.trycloudflare.com" autocomplete="off"><label for="apiKey">API key</label><input id="apiKey" type="password" placeholder="Tempel API key dari Colab" autocomplete="off"><button id="connectButton" class="btn btn-primary full">Uji Koneksi <span>↗</span></button><p class="helper" id="connectionInfo" role="status">Koneksi hanya tersimpan selama tab browser terbuka.</p></div></div>
+<div class="dialog-backdrop" id="cameraDialog" hidden>
+  <div class="dialog camera-dialog" role="dialog" aria-modal="true" aria-labelledby="cameraDialogTitle">
+    <div class="dialog-head">
+      <div><span class="overline">LIVE CAMERA / IMAGE CAPTURE</span><h2 id="cameraDialogTitle">Ambil foto daun cabai</h2></div>
+      <button id="closeCamera" class="close-button" type="button" aria-label="Tutup kamera">×</button>
+    </div>
+    <p>Arahkan kamera ke daun. Pastikan bentuk daun serta gejalanya terlihat jelas dan tidak terpotong.</p>
+    <div class="camera-stage">
+      <video id="cameraVideo" autoplay muted playsinline aria-label="Pratinjau langsung kamera"></video>
+      <span class="camera-live-tag"><span class="camera-live-dot"></span> LIVE CAMERA</span>
+    </div>
+    <p class="camera-status" id="cameraStatus" role="status">Meminta izin akses kamera…</p>
+    <div class="camera-actions">
+      <button type="button" class="btn btn-outline" id="switchCamera">↻ Ganti Kamera</button>
+      <button type="button" class="btn btn-primary" id="captureButton" disabled>◎ Ambil Foto</button>
+    </div>
+    <div class="camera-native">
+      <span>Jika kamera tidak terbuka, gunakan aplikasi kamera bawaan HP.</span>
+      <button type="button" class="camera-native-button" id="nativeCameraButton">Buka Kamera HP ↗</button>
+      <input id="nativeCaptureInput" type="file" accept="image/*" capture="environment" hidden>
+    </div>
+  </div>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
